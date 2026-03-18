@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyNext — Tu espacio de bienestar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════ */
+:root {
+  --bg:       #F0F4FF;
+  --surface:  #FFFFFF;
+  --surface2: #F5F7FF;
+  --border:   rgba(99,102,241,0.1);
+  --border2:  rgba(99,102,241,0.2);
+
+  --teal:    #0D9488;
+  --teal-d:  #0F766E;
+  --sage:    #22C55E;
+  --lavender:#7C3AED;
+  --coral:   #F43F5E;
+  --amber:   #F59E0B;
+  --sky:     #0EA5E9;
+
+  --text:    #1E293B;
+  --text-2:  #64748B;
+  --text-3:  #94A3B8;
+
+  --r:       16px;
+  --r2:      12px;
+  --shadow:  0 8px 32px rgba(99,102,241,0.12);
+  --shadow2: 0 2px 8px rgba(99,102,241,0.08);
+}
+
+/* ══════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea { font-family: inherit; }
+textarea { resize: none; }
+
+/* ══════════════════════════════════════
+   APP SHELL — MOBILE FRAME
+══════════════════════════════════════ */
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(14,165,233,0.06) 0%, transparent 50%),
+              var(--bg);
+}
+
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: var(--surface);
+  border-radius: 52px;
+  box-shadow:
+    0 0 0 1px rgba(99,102,241,0.1),
+    0 60px 120px rgba(99,102,241,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dynamic island */
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 34px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 999;
+}
+
+/* ══════════════════════════════════════
+   SCREEN SYSTEM
+══════════════════════════════════════ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(30px);
+  transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1), transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+
+.screen.slide-back {
+  transform: translateX(-30px);
+}
+
+/* ══════════════════════════════════════
+   SCREEN: HOME
+══════════════════════════════════════ */
+#screen-home {
+  background:
+    radial-gradient(ellipse 100% 50% at 50% -10%, rgba(99,102,241,0.08) 0%, transparent 60%),
+    var(--surface);
+}
+
+.home-header {
+  padding: 70px 28px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #6366F1, #0EA5E9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.home-greeting {
+  padding: 0 28px 28px;
+}
+
+.home-greeting-sub {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.home-greeting-main {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.home-greeting-main em {
+  font-style: italic;
+  color: #6366F1;
+}
+
+/* Mood check */
+.mood-card {
+  margin: 0 28px 24px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(14,165,233,0.04));
+  border: 1px solid rgba(99,102,241,0.15);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+
+.mood-label {
+  font-size: 12px;
+  color: #6366F1;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.mood-emojis {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 20px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.mood-btn:hover, .mood-btn.selected {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--border2);
+  transform: scale(1.08);
+}
+
+/* Nav cards */
+.nav-cards {
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-card {
+  border-radius: var(--r);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--border);
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.nav-card:hover::before { opacity: 1; }
+.nav-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.nav-card.alma {
+  background: linear-gradient(135deg, rgba(13,148,136,0.07), rgba(34,197,94,0.04));
+}
+.nav-card.alma::before {
+  background: linear-gradient(135deg, rgba(13,148,136,0.12), rgba(34,197,94,0.07));
+}
+
+.nav-card.puente {
+  background: linear-gradient(135deg, rgba(14,165,233,0.07), rgba(99,102,241,0.04));
+}
+.nav-card.puente::before {
+  background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.07));
+}
+
+.nav-card.echo {
+  background: linear-gradient(135deg, rgba(244,63,94,0.06), rgba(245,158,11,0.04));
+}
+.nav-card.echo::before {
+  background: linear-gradient(135deg, rgba(244,63,94,0.1), rgba(245,158,11,0.06));
+}
+
+.nav-card-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.alma .nav-card-icon { background: rgba(13,148,136,0.1); }
+.puente .nav-card-icon { background: rgba(14,165,233,0.1); }
+.echo .nav-card-icon { background: rgba(244,63,94,0.1); }
+
+.nav-card-text { flex: 1; }
+
+.nav-card-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.nav-card-desc {
+  font-size: 12.5px;
+  color: var(--text-2);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.nav-card-arrow {
+  color: var(--text-3);
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.nav-card:hover .nav-card-arrow { transform: translateX(4px); color: var(--text-2); }
+
+.home-bottom {
+  padding: 20px 28px 32px;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.bottom-stat {
+  text-align: center;
+}
+
+.bottom-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #6366F1;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.bottom-stat-label {
+  font-size: 10.5px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════════════
+   SHARED: TOP BAR
+══════════════════════════════════════ */
+.topbar {
+  padding: 56px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: var(--text-2);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.back-btn:hover { background: var(--border2); color: var(--text); }
+
+.topbar-info { flex: 1; }
+
+.topbar-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.topbar-subtitle {
+  font-size: 11.5px;
+  color: var(--text-2);
+  margin-top: 1px;
+}
+
+.topbar-status {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 6px #22c55e; }
+  50% { box-shadow: 0 0 12px #22c55e; }
+}
+
+/* ══════════════════════════════════════
+   SCREEN: ALMA (CHATBOT)
+══════════════════════════════════════ */
+#screen-alma {
+  background: var(--surface);
+}
+
+.alma-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 20px;
+  background: linear-gradient(to bottom, rgba(13,148,136,0.05), transparent);
+  flex-shrink: 0;
+}
+
+.alma-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0D9488, #22C55E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin-bottom: 8px;
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.15), 0 0 20px rgba(13,148,136,0.12);
+}
+
+.alma-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0D9488;
+}
+
+.alma-tagline {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* Chat messages */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar { width: 0; }
+
+.msg {
+  max-width: 78%;
+  animation: msgIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+
+.msg-bubble {
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.msg.bot .msg-bubble {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: var(--text);
+  border-bottom-left-radius: 5px;
+}
+
+.msg.user .msg-bubble {
+  background: linear-gradient(135deg, #0D9488, #0F766E);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.msg.user .msg-time { text-align: right; }
+
+/* Typing indicator */
+.typing-indicator {
+  display: none;
+  align-self: flex-start;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border-bottom-left-radius: 5px;
+  animation: msgIn 0.3s ease;
+}
+
+.typing-indicator.visible { display: flex; gap: 4px; align-items: center; }
+
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+  animation: typingDot 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Chat quick replies */
+.quick-replies {
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.quick-replies::-webkit-scrollbar { display: none; }
+
+.qr-btn {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(13,148,136,0.25);
+  background: rgba(13,148,136,0.06);
+  color: #0D9488;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.qr-btn:hover {
+  background: rgba(13,148,136,0.12);
+  border-color: rgba(13,148,136,0.4);
+}
+
+/* Chat input */
+.chat-input-bar {
+  padding: 12px 16px 28px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.chat-input {
+  flex: 1;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 22px;
+  padding: 10px 16px;
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+  max-height: 100px;
+  min-height: 42px;
+  transition: border-color 0.2s;
+  line-height: 1.4;
+}
+
+.chat-input:focus {
+  border-color: rgba(13,148,136,0.4);
+  background: #fff;
+}
+
+.chat-input::placeholder { color: var(--text-3); }
+
+.send-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0D9488, #0F766E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(13,148,136,0.25);
+}
+
+.send-btn:hover { transform: scale(1.08); box-shadow: 0 6px 16px rgba(13,148,136,0.35); }
+.send-btn:active { transform: scale(0.95); }
+
+/* ══════════════════════════════════════
+   SCREEN: PUENTE
+══════════════════════════════════════ */
+#screen-puente {
+  background: var(--surface);
+}
+
+.puente-connect-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  gap: 24px;
+}
+
+.puente-illustration {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(99,102,241,0.08));
+  border: 2px solid rgba(14,165,233,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+  position: relative;
+}
+
+.puente-illustration::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(14,165,233,0.12);
+  animation: ripple 2.5s infinite;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+.puente-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.puente-sub {
+  font-size: 13.5px;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.connect-btn {
+  width: 100%;
+  max-width: 260px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.25s;
+  box-shadow: 0 8px 24px rgba(14,165,233,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.connect-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+}
+
+.connect-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(14,165,233,0.4); }
+.connect-btn:active { transform: translateY(0); }
+
+.puente-safe-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Puente — connected view */
+.puente-chat-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.profile-card {
+  margin: 12px 16px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.06), rgba(99,102,241,0.04));
+  border: 1px solid rgba(14,165,233,0.15);
+  border-radius: var(--r);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.profile-info {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.profile-badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge.verified { background: rgba(34,197,94,0.12); color: #16A34A; }
+.badge.interest { background: rgba(14,165,233,0.1); color: #0EA5E9; }
+
+.disconnect-btn {
+  margin: 0 16px 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(253,164,175,0.2);
+  color: var(--coral);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.disconnect-btn:hover { background: rgba(253,164,175,0.06); }
+
+/* Puente chat uses same classes as Alma but different accent */
+#screen-puente .chat-input:focus { border-color: rgba(14,165,233,0.4); }
+#screen-puente .send-btn {
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  box-shadow: 0 4px 12px rgba(14,165,233,0.25);
+}
+
+/* ══════════════════════════════════════
+   SCREEN: ECHO (FEED)
+══════════════════════════════════════ */
+#screen-echo {
+  background: var(--surface);
+}
+
+.echo-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.echo-tab {
+  flex: 1;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  margin-bottom: -1px;
+}
+
+.echo-tab.active {
+  color: #F43F5E;
+  border-bottom-color: #F43F5E;
+}
+
+/* Compose area */
+.echo-compose {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.compose-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F43F5E, #F59E0B);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.compose-right { flex: 1; }
+
+.compose-input {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+  line-height: 1.5;
+  min-height: 48px;
+}
+
+.compose-input::placeholder { color: var(--text-3); }
+
+.compose-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.compose-mood {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-tag {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  font-size: 11px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mood-tag:hover, .mood-tag.selected {
+  background: rgba(244,63,94,0.06);
+  border-color: rgba(244,63,94,0.25);
+  color: #F43F5E;
+}
+
+.post-btn {
+  padding: 7px 18px;
+  background: linear-gradient(135deg, #F43F5E, #F97316);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(244,63,94,0.2);
+}
+
+.post-btn:hover { transform: scale(1.04); }
+.post-btn:active { transform: scale(0.97); }
+
+/* Feed */
+.echo-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.echo-feed::-webkit-scrollbar { width: 0; }
+
+.post-card {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  animation: msgIn 0.35s cubic-bezier(0.34,1.2,0.64,1);
+}
+
+.post-card:hover { background: #FAFBFF; }
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.post-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.post-meta { flex: 1; }
+
+.post-username {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-time {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.post-tag {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.post-tag.ansied { background: rgba(244,63,94,0.08); color: #E11D48; }
+.post-tag.tristeza { background: rgba(14,165,233,0.08); color: #0284C7; }
+.post-tag.gratitud { background: rgba(34,197,94,0.08); color: #16A34A; }
+.post-tag.estres { background: rgba(245,158,11,0.08); color: #D97706; }
+.post-tag.logro { background: rgba(99,102,241,0.08); color: #4F46E5; }
+
+.post-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.reaction-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #E2E8F0;
+  background: none;
+  font-size: 12px;
+  color: var(--text-2);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.reaction-btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+
+.reaction-btn.reacted {
+  background: rgba(244,63,94,0.06);
+  border-color: rgba(244,63,94,0.25);
+  color: #E11D48;
+}
+
+.reaction-btn.reacted-blue {
+  background: rgba(14,165,233,0.06);
+  border-color: rgba(14,165,233,0.25);
+  color: #0284C7;
+}
+
+.reaction-count {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Anon toggle */
+.anon-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.anon-toggle:hover { color: var(--text-2); background: rgba(255,255,255,0.04); }
+
+.toggle-pill {
+  width: 26px; height: 14px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle-pill.on { background: rgba(13,148,136,0.2); border-color: #0D9488; }
+
+.toggle-pill::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  top: 1px; left: 1px;
+  transition: all 0.2s;
+}
+
+.toggle-pill.on::after {
+  left: 13px;
+  background: #0D9488;
+}
+
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+.hidden { display: none !important; }
+
+.loading-spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scroll fade mask for feed */
+.echo-feed::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   DESKTOP MESSAGE
+══════════════════════════════════════ */
+.desktop-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 240px), -50%);
+  max-width: 220px;
+  text-align: center;
+}
+
+.desktop-hint h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: #1E293B;
+  margin-bottom: 10px;
+}
+
+.desktop-hint p {
+  font-size: 13px;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+/* Responsive: full screen on mobile */
+@media (max-width: 480px) {
+  #app { align-items: flex-start; }
+  .phone-frame {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-frame::before { display: none; }
+  .desktop-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══ DESKTOP HINT ═══ -->
+  <div class="desktop-hint">
+    <h3>MyNext</h3>
+    <p>Demo interactiva del prototipo.<br>Explora las tres secciones.</p>
+    <br>
+    <p style="font-size:11px;color:var(--text-3)">Diseño optimizado<br>para móvil.</p>
+  </div>
+
+  <!-- ═══ PHONE FRAME ═══ -->
+  <div class="phone-frame">
+
+    <!-- ─────────────────────────────── -->
+    <!-- SCREEN: HOME                   -->
+    <!-- ─────────────────────────────── -->
+    <div class="screen active" id="screen-home">
+
+      <div class="home-header">
+        <div class="home-logo">MyNext</div>
+        <div class="home-avatar">🌱</div>
+      </div>
+
+      <div class="home-greeting">
+        <div class="home-greeting-sub">Buenas noches,</div>
+        <div class="home-greeting-main">¿Cómo te encuentras<br>hoy, <em>amigo</em>?</div>
+      </div>
+
+      <div class="mood-card">
+        <div class="mood-label">📊 Check-in emocional</div>
+        <div class="mood-emojis">
+          <button class="mood-btn" onclick="selectMood(this, '😔')">😔</button>
+          <button class="mood-btn" onclick="selectMood(this, '😕')">😕</button>
+          <button class="mood-btn" onclick="selectMood(this, '😐')">😐</button>
+          <button class="mood-btn" onclick="selectMood(this, '🙂')">🙂</button>
+          <button class="mood-btn" onclick="selectMood(this, '😊')">😊</button>
+        </div>
+      </div>
+
+      <div class="nav-cards">
+
+        <button class="nav-card alma" onclick="navigate('alma')">
+          <div class="nav-card-icon">🧠</div>
+          <div class="nav-card-text">
+            <div class="nav-card-title">Alma</div>
+            <div class="nav-card-desc">Tu psicóloga virtual. Siempre disponible, siempre escucha.</div>
+          </div>
+          <div class="nav-card-arrow">›</div>
+        </button>
+
+        <button class="nav-card puente" onclick="navigate('puente')">
+          <div class="nav-card-icon">🤝</div>
+          <div class="nav-card-text">
+            <div class="nav-card-title">Puente</div>
+            <div class="nav-card-desc">Conecta con personas mayores. Comparte, escucha, acompaña.</div>
+          </div>
+          <div class="nav-card-arrow">›</div>
+        </button>
+
+        <button class="nav-card echo" onclick="navigate('echo')">
+          <div class="nav-card-icon">📣</div>
+          <div class="nav-card-text">
+            <div class="nav-card-title">Echo</div>
+            <div class="nav-card-desc">Tu feed de desahogo. Exprésate, encuentra apoyo real.</div>
+          </div>
+          <div class="nav-card-arrow">›</div>
+        </button>
+
+      </div>
+
+      <div class="home-bottom">
+        <div class="bottom-stat">
+          <div class="bottom-stat-num">12.4k</div>
+          <div class="bottom-stat-label">Usuarios activos</div>
+        </div>
+        <div class="bottom-stat">
+          <div class="bottom-stat-num">98k</div>
+          <div class="bottom-stat-label">Apoyos dados</div>
+        </div>
+        <div class="bottom-stat">
+          <div class="bottom-stat-num">4.9★</div>
+          <div class="bottom-stat-label">Valoración</div>
+        </div>
+      </div>
+
+    </div><!-- /screen-home -->
+
+
+    <!-- ─────────────────────────────── -->
+    <!-- SCREEN: ALMA                   -->
+    <!-- ─────────────────────────────── -->
+    <div class="screen" id="screen-alma">
+
+      <div class="topbar">
+        <button class="back-btn" onclick="navigate('home')">‹</button>
+        <div class="topbar-info">
+          <div class="topbar-title">Alma</div>
+          <div class="topbar-subtitle">Psicóloga virtual · Privado</div>
+        </div>
+        <div class="topbar-status"></div>
+      </div>
+
+      <div class="alma-avatar-wrap">
+        <div class="alma-avatar">🌿</div>
+        <div class="alma-name">Alma</div>
+        <div class="alma-tagline">Aquí para ti, sin juicios.</div>
+      </div>
+
+      <div class="chat-messages" id="alma-messages">
+        <!-- Initial message injected by JS -->
+      </div>
+
+      <div class="typing-indicator" id="alma-typing">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+
+      <div class="quick-replies" id="alma-qr">
+        <button class="qr-btn" onclick="sendQuick('alma', 'Me siento muy ansioso hoy')">😰 Siento ansiedad</button>
+        <button class="qr-btn" onclick="sendQuick('alma', 'Necesito desahogarme')">💬 Quiero desahogarme</button>
+        <button class="qr-btn" onclick="sendQuick('alma', 'Tengo mucho estrés en el trabajo')">💼 Estrés laboral</button>
+        <button class="qr-btn" onclick="sendQuick('alma', 'Me siento solo/a')">🫂 Me siento solo</button>
+        <button class="qr-btn" onclick="sendQuick('alma', 'No puedo dormir bien')">🌙 No duermo bien</button>
+      </div>
+
+      <div class="chat-input-bar">
+        <textarea class="chat-input" id="alma-input" placeholder="Cuéntame cómo te sientes…" rows="1" onkeydown="handleKey(event,'alma')" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" onclick="sendMessage('alma')">→</button>
+      </div>
+
+    </div><!-- /screen-alma -->
+
+
+    <!-- ─────────────────────────────── -->
+    <!-- SCREEN: PUENTE                 -->
+    <!-- ─────────────────────────────── -->
+    <div class="screen" id="screen-puente">
+
+      <div class="topbar">
+        <button class="back-btn" onclick="navigate('home')">‹</button>
+        <div class="topbar-info">
+          <div class="topbar-title">Puente</div>
+          <div class="topbar-subtitle" id="puente-sub">Conexión intergeneracional</div>
+        </div>
+        <div id="puente-status" style="display:none" class="topbar-status"></div>
+      </div>
+
+      <!-- Connect view -->
+      <div id="puente-connect" class="puente-connect-view">
+        <div class="puente-illustration">👴</div>
+        <div class="puente-title">Conecta con<br>alguien especial</div>
+        <div class="puente-sub">Hay personas mayores esperando una conversación. Puedes cambiar su día con un simple "hola".</div>
+        <button class="connect-btn" onclick="puenteConnect()" id="connect-btn">
+          🔍 Buscar conexión
+        </button>
+        <div class="puente-safe-note">
+          🔒 Entorno seguro y moderado
+        </div>
+      </div>
+
+      <!-- Chat view (hidden initially) -->
+      <div id="puente-chat" class="puente-chat-view hidden">
+
+        <div class="profile-card">
+          <div class="profile-avatar" id="puente-avatar">👵</div>
+          <div>
+            <div class="profile-name" id="puente-name">Cargando…</div>
+            <div class="profile-info" id="puente-info">…</div>
+            <div class="profile-badges" id="puente-badges"></div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="puente-messages"></div>
+
+        <div class="typing-indicator" id="puente-typing">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+
+        <div class="quick-replies">
+          <button class="qr-btn" onclick="sendQuick('puente','¡Hola! Me alegra conocerte')" style="border-color:rgba(14,165,233,0.25);color:#0284C7;background:rgba(14,165,233,0.06)">👋 Saludar</button>
+          <button class="qr-btn" onclick="sendQuick('puente','¿Cómo fue tu día?')" style="border-color:rgba(14,165,233,0.25);color:#0284C7;background:rgba(14,165,233,0.06)">☀️ ¿Tu día?</button>
+          <button class="qr-btn" onclick="sendQuick('puente','¿Cuál es tu pasatiempo favorito?')" style="border-color:rgba(14,165,233,0.25);color:#0284C7;background:rgba(14,165,233,0.06)">🎨 Pasatiempos</button>
+        </div>
+
+        <div class="chat-input-bar">
+          <textarea class="chat-input" id="puente-input" placeholder="Escribe un mensaje…" rows="1" onkeydown="handleKey(event,'puente')" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" onclick="sendMessage('puente')" style="background:linear-gradient(135deg,#0ea5e9,#7c3aed)">→</button>
+        </div>
+
+        <button class="disconnect-btn" onclick="puenteDisconnect()">↩ Terminar conversación</button>
+
+      </div>
+
+    </div><!-- /screen-puente -->
+
+
+    <!-- ─────────────────────────────── -->
+    <!-- SCREEN: ECHO                   -->
+    <!-- ─────────────────────────────── -->
+    <div class="screen" id="screen-echo">
+
+      <div class="topbar">
+        <button class="back-btn" onclick="navigate('home')">‹</button>
+        <div class="topbar-info">
+          <div class="topbar-title">Echo</div>
+          <div class="topbar-subtitle">Feed de apoyo emocional</div>
+        </div>
+        <span style="font-size:18px">🌊</span>
+      </div>
+
+      <div class="echo-tabs">
+        <button class="echo-tab active" onclick="switchTab(this,'para-ti')">Para ti</button>
+        <button class="echo-tab" onclick="switchTab(this,'reciente')">Reciente</button>
+        <button class="echo-tab" onclick="switchTab(this,'mis-posts')">Mis posts</button>
+      </div>
+
+      <div class="echo-compose">
+        <div class="compose-avatar">🌺</div>
+        <div class="compose-right">
+          <textarea class="compose-input" id="echo-input" placeholder="¿Qué te pesa hoy? Aquí te escuchamos…" rows="2"></textarea>
+          <div class="compose-footer">
+            <div class="compose-mood">
+              <div class="mood-tag" onclick="toggleMoodTag(this,'😰 Ansiedad')">😰</div>
+              <div class="mood-tag" onclick="toggleMoodTag(this,'😢 Tristeza')">😢</div>
+              <div class="mood-tag" onclick="toggleMoodTag(this,'💚 Gratitud')">💚</div>
+              <div class="mood-tag" onclick="toggleMoodTag(this,'💪 Logro')">💪</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="anon-toggle" onclick="toggleAnon(this)">
+                <div class="toggle-pill" id="anon-pill"></div>
+                <span id="anon-label">Anón.</span>
+              </div>
+              <button class="post-btn" onclick="publishPost()">Publicar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="echo-feed" id="echo-feed">
+        <!-- Posts injected by JS -->
+      </div>
+
+    </div><!-- /screen-echo -->
+
+  </div><!-- /phone-frame -->
+</div><!-- /app -->
+
+<script>
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let currentScreen = 'home';
+let anonMode = false;
+let selectedMoodTag = '';
+let puenteConnected = false;
+let puenteProfile = null;
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function navigate(to) {
+  const prev = document.getElementById('screen-' + currentScreen);
+  const next = document.getElementById('screen-' + to);
+
+  if (to === 'home') {
+    prev.classList.add('slide-back');
+    setTimeout(() => {
+      prev.classList.remove('active','slide-back');
+    }, 350);
+  } else {
+    prev.classList.remove('active');
+  }
+
+  next.classList.add('active');
+  currentScreen = to;
+
+  // Init screens on first visit
+  if (to === 'alma' && !window._almaInited) initAlma();
+  if (to === 'echo' && !window._echoInited) initEcho();
+}
+
+/* ══════════════════════════════════════
+   MOOD CHECK-IN
+══════════════════════════════════════ */
+function selectMood(btn, emoji) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+/* ══════════════════════════════════════
+   CHAT UTILITIES
+══════════════════════════════════════ */
+function autoResize(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 100) + 'px';
+}
+
+function handleKey(e, section) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage(section);
+  }
+}
+
+function now() {
+  return new Date().toLocaleTimeString('es', { hour:'2-digit', minute:'2-digit' });
+}
+
+function addMessage(containerId, text, type, avatarOrEmpty) {
+  const container = document.getElementById(containerId);
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.innerHTML = `
+    <div class="msg-bubble">${text}</div>
+    <div class="msg-time">${now()}</div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+function showTyping(id) {
+  const t = document.getElementById(id);
+  t.classList.add('visible');
+  const container = t.parentElement.querySelector('.chat-messages');
+  if (container) container.scrollTop = container.scrollHeight;
+}
+
+function hideTyping(id) {
+  document.getElementById(id).classList.remove('visible');
+}
+
+function sendQuick(section, text) {
+  const input = document.getElementById(section + '-input');
+  input.value = text;
+  sendMessage(section);
+}
+
+/* ══════════════════════════════════════
+   ALMA — CHATBOT
+══════════════════════════════════════ */
+window._almaInited = false;
+
+const almaResponses = {
+  default: [
+    "Gracias por compartir eso conmigo. 🌿 Lo que sientes es completamente válido. ¿Quieres contarme un poco más sobre qué está pasando?",
+    "Te escucho. A veces solo con poner en palabras lo que sentimos, algo se aliviana. ¿Cuándo empezaste a sentirte así?",
+    "No estás solo/a en esto. Muchas personas pasan por momentos similares. ¿Qué crees que lo está desencadenando?",
+    "Aprecio mucho que confíes en mí. Cuídate como cuidarías a alguien que amas. ¿Has podido hablar de esto con alguien cercano?",
+    "Eso que describes suena realmente agotador. 💙 Tu bienestar importa. ¿Has tenido momentos de alivio últimamente, aunque sean pequeños?",
+  ],
+  ansiedad: [
+    "La ansiedad puede sentirse abrumadora. 🌊 Una técnica que ayuda es la respiración 4-7-8: inhala 4 segundos, retén 7, exhala 8. ¿Te animas a intentarlo ahora?",
+    "Cuando la ansiedad aparece, es señal de que algo te importa mucho. ¿Puedes identificar qué situación específica la está activando?",
+    "La ansiedad miente a veces: nos hace creer que el peor escenario es el más probable. ¿Qué evidencia real tienes de que va a salir mal?",
+  ],
+  estres: [
+    "El estrés laboral es una de las causas más comunes de agotamiento emocional. 💼 ¿Sientes que tienes demasiadas responsabilidades o poco control sobre tu trabajo?",
+    "A veces nuestro cuerpo nos avisa antes que nuestra mente. ¿Notas síntomas físicos del estrés, como tensión, dolores de cabeza o insomnio?",
+    "Es importante establecer límites, aunque no siempre es fácil. ¿Hay algo en tu rutina que podrías reducir o delegar?",
+  ],
+  solo: [
+    "La soledad es una de las emociones más humanas y también de las más difíciles. 🫂 El solo hecho de que estés aquí hablando muestra que buscas conexión. Eso es valioso.",
+    "¿La soledad es reciente o lleva tiempo acompañándote? A veces viene de cambios de vida, a veces de algo más profundo.",
+    "Estar solo y sentirse solo son cosas distintas. ¿Hay personas en tu vida con las que podrías reconectar, aunque sea con un mensaje?",
+  ],
+  dormir: [
+    "La calidad del sueño está íntimamente ligada a la salud mental. 🌙 ¿Cuántas horas sueles dormir y qué sucede cuando intentas descansar?",
+    "Una rutina de cierre nocturno ayuda mucho: sin pantallas 30 min antes, temperatura fresca, y escribir 3 cosas del día en un diario. ¿Alguna de estas te resulta factible?",
+    "Si los pensamientos no te dejan dormir, intenta el 'preocupómetro': escribe tus preocupaciones en papel antes de dormir. Tu mente las 'guardará' y podrás descansar.",
+  ],
+  gracias: [
+    "Para eso estoy. 🌱 Recuerda que buscar apoyo es un acto de valentía, no de debilidad. ¿Hay algo más en lo que pueda ayudarte hoy?",
+    "Me alegra que esto ayude un poco. Cada pequeño paso cuenta. ¿Cómo te sientes ahora comparado con hace un rato?",
+  ],
+};
+
+function getAlmaResponse(userText) {
+  const txt = userText.toLowerCase();
+  if (txt.includes('gracias') || txt.includes('mejor') || txt.includes('ayuda')) return pick(almaResponses.gracias);
+  if (txt.includes('ansios') || txt.includes('ansiedad') || txt.includes('angustia')) return pick(almaResponses.ansiedad);
+  if (txt.includes('estres') || txt.includes('estrés') || txt.includes('trabajo') || txt.includes('agotad')) return pick(almaResponses.estres);
+  if (txt.includes('solo') || txt.includes('sola') || txt.includes('soledad') || txt.includes('aislad')) return pick(almaResponses.solo);
+  if (txt.includes('dormir') || txt.includes('sueño') || txt.includes('insomnio') || txt.includes('descansar')) return pick(almaResponses.dormir);
+  return pick(almaResponses.default);
+}
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function initAlma() {
+  window._almaInited = true;
+  setTimeout(() => {
+    addMessage('alma-messages', '¡Hola! Soy Alma. 🌿 Este es un espacio completamente privado y seguro para ti. No hay juicios aquí, solo escucha.<br><br>¿Cómo te estás sintiendo hoy?', 'bot');
+  }, 400);
+}
+
+function sendMessage(section) {
+  const input = document.getElementById(section + '-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(section + '-messages', text, 'user');
+  input.value = '';
+  input.style.height = 'auto';
+
+  if (section === 'alma') {
+    // Hide quick replies after first message
+    document.getElementById('alma-qr').style.display = 'none';
+    const delay = 800 + Math.random() * 700;
+    showTyping('alma-typing');
+    setTimeout(() => {
+      hideTyping('alma-typing');
+      addMessage('alma-messages', getAlmaResponse(text), 'bot');
+    }, delay);
+  } else if (section === 'puente') {
+    const delay = 1000 + Math.random() * 1200;
+    showTyping('puente-typing');
+    setTimeout(() => {
+      hideTyping('puente-typing');
+      const response = getPuenteResponse(text, puenteProfile);
+      addMessage('puente-messages', response, 'bot');
+    }, delay);
+  }
+}
+
+/* ══════════════════════════════════════
+   PUENTE — CONEXIÓN MAYORES
+══════════════════════════════════════ */
+const elderProfiles = [
+  {
+    emoji: '👵',
+    name: 'Carmen Rodríguez, 74 años',
+    location: 'Sevilla, España',
+    info: '74 años · Sevilla · Le encanta la cocina y las plantas',
+    badges: ['verified','jardinería','cocina'],
+    greeting: '¡Hola! Qué alegría recibir un mensaje 😊 No sabía bien cómo iba esto pero mi nieta me ayudó. ¿Tú de dónde eres?',
+    responses: [
+      '¡Qué bonito! Yo llevo toda la vida en Sevilla. Aquí la gente es muy abierta y cariñosa. ¿Has venido alguna vez?',
+      'Mira, a mi edad ya he aprendido que lo más importante en la vida es la gente, no las cosas. ¿Tú qué crees?',
+      'Esta semana hice un guiso de lentejas como los de mi madre. A veces cocinar me hace recordarla mucho. ¿Tú cocinas?',
+      'Mi nieta me enseñó a usar el móvil hace poco. Antes le tenía miedo ¡pero ahora me parece maravilloso poder hablar así con gente joven!',
+      'Cuéntame más. Tengo tiempo y ganas de escuchar. Los jóvenes de hoy lleváis mucha carga, ¿verdad?',
+    ]
+  },
+  {
+    emoji: '👴',
+    name: 'Manuel Fernández, 81 años',
+    location: 'Zaragoza, España',
+    info: '81 años · Zaragoza · Ex-maestro, fanático del ajedrez',
+    badges: ['verified','ajedrez','libros'],
+    greeting: '¡Buenos días, joven! Mi hija me ha dicho que aquí puedo conversar con gente. No soy muy dado a la tecnología, pero le doy una oportunidad. ¿Cómo te llamas tú?',
+    responses: [
+      'Fui maestro 40 años. De eso aprendes que cada persona tiene algo único que enseñarte. ¿En qué trabajas tú?',
+      'El ajedrez me mantiene la mente activa. Dicen que es bueno para no envejecer el cerebro. ¿Juegas a algo?',
+      'Estos tiempos son difíciles para los jóvenes, lo veo en mis nietos. Mucha presión y poca tranquilidad, ¿no?',
+      'Cuando yo tenía tu edad no había teléfonos ni nada de eso. Nos las arreglábamos igual. Eso sí, leíamos más.',
+      'Sabes, lo que más echo de menos desde que me quedé viudo es tener conversación. Esto está muy bien.',
+    ]
+  },
+  {
+    emoji: '👩‍🦳',
+    name: 'Rosa Martínez, 69 años',
+    location: 'Barcelona, España',
+    info: '69 años · Barcelona · Pintora aficionada, viajera',
+    badges: ['verified','arte','viajes'],
+    greeting: '¡Hola! Qué ilusión. Soy Rosa. Me apunté aquí porque mi médico dijo que las relaciones sociales son muy importantes. ¡Espero que nos llevemos bien! 🌸',
+    responses: [
+      'Pintar me salva. Cuando estoy triste o preocupada, cojo los pinceles y el mundo se vuelve más manejable. ¿Tienes alguna afición así?',
+      'He viajado mucho en mi vida. El último viaje fue a Portugal, hace tres años. ¿Tú viajas?',
+      'La soledad a veces es pesada, no te voy a engañar. Por eso me alegra poder hablar con alguien nuevo.',
+      'A mis años ya no me importa lo que piense la gente. Esa es la libertad de ser mayor 😄 ¿Tú eres muy de preocuparte por la opinión ajena?',
+      'Mi consejo de vida: no dejes para mañana lo que puedes sentir hoy. El tiempo pasa muy rápido, de verdad.',
+    ]
+  }
+];
+
+function getPuenteResponse(userText, profile) {
+  if (!profile) return '...';
+  return pick(profile.responses);
+}
+
+function puenteConnect() {
+  const btn = document.getElementById('connect-btn');
+  btn.innerHTML = '<span class="loading-spinner"></span> Buscando…';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    puenteProfile = elderProfiles[Math.floor(Math.random() * elderProfiles.length)];
+    showPuenteChat();
+  }, 2000);
+}
+
+function showPuenteChat() {
+  document.getElementById('puente-connect').classList.add('hidden');
+  const chatView = document.getElementById('puente-chat');
+  chatView.classList.remove('hidden');
+
+  // Fill profile
+  document.getElementById('puente-avatar').textContent = puenteProfile.emoji;
+  document.getElementById('puente-name').textContent = puenteProfile.name;
+  document.getElementById('puente-info').textContent = puenteProfile.info;
+  document.getElementById('puente-sub').textContent = 'Conectado · ' + puenteProfile.location;
+  document.getElementById('puente-status').style.display = 'block';
+
+  const badges = document.getElementById('puente-badges');
+  badges.innerHTML = '';
+  puenteProfile.badges.forEach(b => {
+    const s = document.createElement('span');
+    s.className = 'badge ' + (b === 'verified' ? 'verified' : 'interest');
+    s.textContent = b === 'verified' ? '✓ Verificado' : b;
+    badges.appendChild(s);
+  });
+
+  puenteConnected = true;
+
+  // Greeting message
+  setTimeout(() => {
+    showTyping('puente-typing');
+    setTimeout(() => {
+      hideTyping('puente-typing');
+      addMessage('puente-messages', puenteProfile.greeting, 'bot');
+    }, 1500);
+  }, 500);
+}
+
+function puenteDisconnect() {
+  puenteConnected = false;
+  puenteProfile = null;
+  document.getElementById('puente-chat').classList.add('hidden');
+  document.getElementById('puente-messages').innerHTML = '';
+  document.getElementById('puente-status').style.display = 'none';
+  document.getElementById('puente-sub').textContent = 'Conexión intergeneracional';
+
+  const btn = document.getElementById('connect-btn');
+  btn.innerHTML = '🔍 Buscar nueva conexión';
+  btn.disabled = false;
+
+  document.getElementById('puente-connect').classList.remove('hidden');
+}
+
+/* ══════════════════════════════════════
+   ECHO — FEED
+══════════════════════════════════════ */
+window._echoInited = false;
+let echoAnon = false;
+let echoSelectedTag = '';
+
+const seedPosts = [
+  {
+    emoji: '🌸', name: 'luna_s', anon: false, tag: 'ansied',
+    text: 'Hoy tuve un ataque de pánico en el metro y no pude llegar al trabajo. Me siento tan avergonzada. La ansiedad gana demasiadas batallas últimamente 😔',
+    loves: 47, comprension: 23, time: 'hace 12 min'
+  },
+  {
+    emoji: '🌊', name: 'Anónimo', anon: true, tag: 'tristeza',
+    text: 'Hace un año perdí a mi perro y sigo pensando en él todos los días. La gente dice "era solo un perro" pero era mi compañero de 12 años. El duelo no tiene fecha de caducidad.',
+    loves: 112, comprension: 89, time: 'hace 34 min'
+  },
+  {
+    emoji: '🌿', name: 'marcos_v', anon: false, tag: 'gratitud',
+    text: '¡Por fin conseguí el trabajo que llevaba meses buscando! Después de 47 rechazos y momentos en los que quería rendirme. Si estás pasando por esto, no pares. Lo vas a conseguir 💪',
+    loves: 203, comprension: 45, time: 'hace 1h'
+  },
+  {
+    emoji: '🦋', name: 'Anónimo', anon: true, tag: 'estres',
+    text: 'Mi jefe lleva semanas haciéndome quedar 2 horas extra sin pagar. No sé cómo decirle que no. Me da miedo perder el trabajo pero esto no puede seguir así.',
+    loves: 38, comprension: 67, time: 'hace 2h'
+  },
+  {
+    emoji: '🌺', name: 'sara_m', anon: false, tag: 'tristeza',
+    text: 'Llevo 3 meses viviendo en una ciudad nueva. Tengo trabajo, un piso bonito, todo en papel está bien. Pero me siento invisible. Nadie sabe cómo me llamo aquí.',
+    loves: 156, comprension: 98, time: 'hace 3h'
+  },
+];
+
+const tagLabels = { ansied: 'Ansiedad', tristeza: 'Tristeza', gratitud: 'Gratitud', estres: 'Estrés', logro: 'Logro' };
+const tagClasses = { ansied: 'ansied', tristeza: 'tristeza', gratitud: 'gratitud', estres: 'estres', logro: 'logro' };
+
+function renderPost(post, prepend=false) {
+  const feed = document.getElementById('echo-feed');
+  const div = document.createElement('div');
+  div.className = 'post-card';
+
+  const tagKey = Object.keys(tagClasses).find(k => post.tag === k || post.tag.toLowerCase().includes(k)) || 'ansied';
+  const tagClass = tagClasses[tagKey] || '';
+  const tagLabel = tagLabels[tagKey] || post.tag;
+
+  const postId = 'post_' + Date.now() + Math.random();
+
+  div.innerHTML = `
+    <div class="post-header">
+      <div class="post-avatar" style="background:linear-gradient(135deg,${randomGradient()})">${post.emoji}</div>
+      <div class="post-meta">
+        <div class="post-username">${post.anon ? '🎭 Anónimo' : post.name}</div>
+        <div class="post-time">${post.time || now()}</div>
+      </div>
+      <span class="post-tag ${tagClass}">${tagLabel}</span>
+    </div>
+    <div class="post-text">${post.text}</div>
+    <div class="post-actions">
+      <button class="reaction-btn" onclick="react(this,'reacted','love_${postId}')">
+        ❤️ <span class="reaction-count">${post.loves || 0}</span>
+      </button>
+      <button class="reaction-btn" onclick="react(this,'reacted-blue','comp_${postId}')">
+        🤝 <span class="reaction-count">${post.comprension || 0}</span>
+      </button>
+      <button class="reaction-btn" onclick="replyPost(this)">
+        💬 <span class="reaction-count">Responder</span>
+      </button>
+    </div>
+  `;
+
+  if (prepend && feed.firstChild) {
+    feed.insertBefore(div, feed.firstChild);
+  } else {
+    feed.appendChild(div);
+  }
+}
+
+function randomGradient() {
+  const pairs = [
+    'rgba(244,63,94,0.15),rgba(245,158,11,0.15)',
+    'rgba(14,165,233,0.15),rgba(99,102,241,0.15)',
+    'rgba(34,197,94,0.15),rgba(13,148,136,0.15)',
+    'rgba(99,102,241,0.15),rgba(244,63,94,0.15)',
+    'rgba(245,158,11,0.15),rgba(34,197,94,0.15)',
+  ];
+  return pairs[Math.floor(Math.random() * pairs.length)];
+}
+
+function react(btn, cls, id) {
+  const count = btn.querySelector('.reaction-count');
+  if (btn.classList.contains(cls)) {
+    btn.classList.remove(cls, 'reacted-blue');
+    count.textContent = parseInt(count.textContent) - 1;
+  } else {
+    btn.classList.add(cls);
+    count.textContent = parseInt(count.textContent) + 1;
+  }
+}
+
+function replyPost(btn) {
+  const card = btn.closest('.post-card');
+  const existing = card.querySelector('.reply-input-wrap');
+  if (existing) { existing.remove(); return; }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'reply-input-wrap';
+  wrap.style.cssText = 'margin-top:10px;display:flex;gap:8px;align-items:center';
+  wrap.innerHTML = `
+    <input type="text" placeholder="Escribe tu apoyo…" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:8px 14px;color:var(--text);font-size:12.5px;outline:none;font-family:inherit" onkeydown="if(event.key==='Enter'){sendReply(this)}" />
+    <button onclick="sendReply(this.previousElementSibling)" style="padding:7px 14px;background:linear-gradient(135deg,var(--coral),#f97316);color:#fff;border-radius:20px;font-size:12px;font-weight:600;font-family:inherit">→</button>
+  `;
+  card.appendChild(wrap);
+  wrap.querySelector('input').focus();
+}
+
+function sendReply(input) {
+  if (!input.value.trim()) return;
+  const wrap = input.closest('.reply-input-wrap');
+  const card = wrap.closest('.post-card');
+
+  const replyDiv = document.createElement('div');
+  replyDiv.style.cssText = 'margin-top:8px;background:rgba(13,148,136,0.05);border:1px solid rgba(13,148,136,0.15);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--text);line-height:1.5;animation:msgIn 0.3s ease';
+  replyDiv.innerHTML = `<span style="font-size:11px;color:#0D9488;font-weight:600">Tú · ahora</span><br>${input.value}`;
+  wrap.replaceWith(replyDiv);
+}
+
+function initEcho() {
+  window._echoInited = true;
+  seedPosts.forEach(p => renderPost(p));
+}
+
+function toggleAnon(el) {
+  echoAnon = !echoAnon;
+  document.getElementById('anon-pill').classList.toggle('on', echoAnon);
+  document.getElementById('anon-label').textContent = echoAnon ? 'Anón. ✓' : 'Anón.';
+}
+
+function toggleMoodTag(el, tag) {
+  document.querySelectorAll('.mood-tag').forEach(t => t.classList.remove('selected'));
+  if (echoSelectedTag === tag) {
+    echoSelectedTag = '';
+  } else {
+    el.classList.add('selected');
+    echoSelectedTag = tag;
+  }
+}
+
+function publishPost() {
+  const input = document.getElementById('echo-input');
+  const text = input.value.trim();
+  if (!text) {
+    input.style.borderBottom = '2px solid #F43F5E';
+    setTimeout(() => input.style.borderBottom = '', 1500);
+    return;
+  }
+
+  const tagMap = { '😰 Ansiedad': 'ansied', '😢 Tristeza': 'tristeza', '💚 Gratitud': 'gratitud', '💪 Logro': 'logro' };
+  const tag = tagMap[echoSelectedTag] || 'ansied';
+
+  const emojis = ['🌸','🌊','🌿','🦋','🌺','⭐','🌙','🔥'];
+  renderPost({
+    emoji: emojis[Math.floor(Math.random() * emojis.length)],
+    name: echoAnon ? 'Anónimo' : 'Tú',
+    anon: echoAnon,
+    tag,
+    text: text,
+    loves: 0,
+    comprension: 0,
+  }, true);
+
+  input.value = '';
+  echoSelectedTag = '';
+  document.querySelectorAll('.mood-tag').forEach(t => t.classList.remove('selected'));
+
+  // Scroll to top
+  document.getElementById('echo-feed').scrollTop = 0;
+
+  // Simulate a reaction after a moment
+  setTimeout(() => {
+    const firstPost = document.querySelector('.post-card');
+    if (firstPost) {
+      const loveCount = firstPost.querySelector('.reaction-count');
+      if (loveCount) {
+        loveCount.textContent = parseInt(loveCount.textContent) + 1;
+        loveCount.closest('.reaction-btn').classList.add('reacted');
+        setTimeout(() => loveCount.closest('.reaction-btn').classList.remove('reacted'), 1000);
+      }
+    }
+  }, 2000);
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.echo-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
